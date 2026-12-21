@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 5</title>
+</head>
+<body>
+
+    <button id="myButton">Click me</button>
+
+    <script>
+        function createArray() {
+            let numbers = [];
+
+            for (let i = 0; i <= 100; i++) {
+                numbers.push(i);
+            }
+
+            return numbers;
+        }
+
+        function calculateEvenSum(numbers) {
+            let sum = 0;
+
+            for (let i = 0; i < numbers.length; i++) {
+                if (numbers[i] % 2 === 0) {
+                    sum += numbers[i];
+                }
+            }
+
+            return sum;
+        }
+
+        function showResult() {
+            let numbers = createArray();
+            let sum = calculateEvenSum(numbers);
+            console.log(sum);
+        }
+
+        document.getElementById("myButton").addEventListener("click", showResult);
+    </script>
+
+</body>
+</html>
