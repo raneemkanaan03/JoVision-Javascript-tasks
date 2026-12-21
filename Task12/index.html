@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 12</title>
+</head>
+<body>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Name" title="Name">
+
+    <br><br>
+
+    <label for="age">Age:</label>
+    <input type="text" id="age" placeholder="Age" title="Age">
+
+    <br><br>
+
+    <button id="submitButton">Submit</button>
+
+    <script>
+        function submitData() {
+            let name = document.getElementById("name").value.trim();
+            let age = document.getElementById("age").value.trim();
+
+            if (name === "" || age === "" ||
+                !Number.isInteger(Number(age)) || Number(age) <= 0) {
+                alert("Please enter a valid name and age");
+                return;
+            }
+
+            let person = {
+                name: name,
+                age: age,
+                timestamp: new Date().toLocaleString()
+            };
+
+            let {name: userName, age: userAge, timestamp} = person;
+
+            alert("Your name is: " + userName +
+                  "\nYour age is: " + userAge +
+                  "\nTimestamp: " + timestamp);
+        }
+
+        document.getElementById("submitButton")
+            .addEventListener("click", submitData);
+    </script>
+
+</body>
+</html>
