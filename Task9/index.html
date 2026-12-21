@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 9</title>
+</head>
+<body>
+
+    <button id="myButton">Get ip</button>
+
+    <script>
+        async function getIP() {
+            try {
+                let response = await fetch("https://api.ipify.org/");
+
+                if (!response.ok) {
+                    throw new Error("Request failed");
+                }
+
+                let ip = await response.text();
+                console.log(ip);
+
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        document.getElementById("myButton").addEventListener("click", getIP);
+    </script>
+
+</body>
+</html>
