@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 13</title>
+</head>
+<body>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Name" title="Name">
+
+    <br><br>
+
+    <button id="submitButton">Submit</button>
+
+    <script>
+        async function getAge() {
+            let name = document.getElementById("name").value.trim();
+
+            if (name === "") {
+                alert("Please enter your name");
+                return;
+            }
+
+            try {
+                let response = await fetch(
+                    "https://api.agify.io/?name=" + encodeURIComponent(name)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Request failed");
+                }
+
+                let data = await response.json();
+
+                let {name: userName, age} = data;
+
+                if (age === null) {
+                    alert("Age could not be predicted");
+                    return;
+                }
+
+                alert("Your name is: " + userName +
+                      "\nYour age is: " + age);
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        document.getElementById("submitButton")
+            .addEventListener("click", getAge);
+    </script>
+
+</body>
+</html>
