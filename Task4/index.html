@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 4</title>
+</head>
+<body>
+
+    <button id="myButton">Click me</button>
+
+    <script>
+        function createArray() {
+            let numbers = [];
+
+            for (let i = 0; i <= 100; i++) {
+                numbers.push(i);
+            }
+
+            return numbers;
+        }
+
+        function calculateSum(numbers) {
+            let sum = 0;
+
+            for (let i = 0; i < numbers.length; i++) {
+                sum += numbers[i];
+            }
+
+            return sum;
+        }
+
+        function showResult() {
+            let numbers = createArray();
+            let sum = calculateSum(numbers);
+            console.log(sum);
+        }
+
+        document.getElementById("myButton").addEventListener("click", showResult);
+    </script>
+
+</body>
+</html>
